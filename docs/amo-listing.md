@@ -12,7 +12,7 @@ It follows your computer. In light mode they're blue and peach. When your comput
 
 If you use vertical tabs, the colours carry on down the sidebar too.
 
-Don't want it to ever go dark? Get Tidelight Day: https://addons.mozilla.org/firefox/addon/tidelight-day/
+Don't want it to ever go dark? Get Tidelight Day: https://github.com/SSoggyTacoMan/tidelight/releases/tag/day-1.1
 Same light look, but it stays put. Handy if your computer switches to dark at night and you'd still like a bright Firefox.
 
 Code and changelog: https://github.com/SSoggyTacoMan/tidelight
