@@ -35,6 +35,20 @@ You get `dist/Tidelight.xpi`, `dist/TidelightDay.xpi` and `dist/TidelightSwitch.
 pick the file. After a rebuild, press **Reload** there. Don't copy over a loaded
 file by hand, because Firefox reads images from it as it goes and will crash.
 
+To rebuild everything from nothing, artwork included, these are the versions the
+released files were made with, on macOS 27.2:
+
+- Python 3.15.2
+- Pillow 13.0.0
+- NumPy 2.5.5
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install pillow==13.0.0 numpy==2.5.5
+.venv/bin/python scripts/make_art.py
+python3 scripts/build.py
+```
+
 ## Changing the artwork
 
 The images in `src/images/` are generated, so edit `scripts/make_art.py` instead

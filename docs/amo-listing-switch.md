@@ -16,14 +16,15 @@ Click the button in your toolbar to change how it looks:
 
 Colours can follow your computer, or stay light or dark whatever it does. Websites keep following your computer either way.
 
-Why a separate add-on? A theme can't have settings. If you don't need any, the plain Tidelight theme does the same soft look: https://addons.mozilla.org/firefox/addon/tidelight/
+Why is this an add-on and not a theme? A theme can't have settings.
 
-It only changes the theme. It doesn't read your pages and doesn't send anything anywhere.
+It only changes how Firefox looks. It doesn't read your pages and doesn't send anything anywhere.
 
 Code: https://github.com/SSoggyTacoMan/tidelight
 
 Credits
 - Colours: "[Blur][White] LightOrange & Cyan" by Docmine17, CC BY-SA 3.0: https://addons.mozilla.org/firefox/addon/blur-white-lightorange-cyan/
+- Dark side: "[Blur] Blurred Hexagons" by Docmine17, CC BY 3.0
 - Animation idea: "Sunset Ambience (Animated)" by nhemauer: https://addons.mozilla.org/firefox/addon/sunset-ambience/ (none of its artwork is used)
 
 Licensed CC BY-SA 4.0. Not affiliated with Docmine17 or nhemauer.
