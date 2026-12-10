@@ -22,9 +22,8 @@ has the soft look and follows your computer.
 ## Tidelight Day
 
 A light-only theme that stays bright even when your computer goes dark. It isn't
-listed in search, so get it here:
-[download Tidelight Day](https://github.com/SSoggyTacoMan/tidelight/releases/download/day-1.1/TidelightDay.xpi),
-then open the file with Firefox.
+listed in search. The download link will be here as soon as Mozilla has signed
+the file.
 
 ## Building it
 
