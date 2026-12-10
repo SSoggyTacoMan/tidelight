@@ -1,5 +1,9 @@
 # Changelog
 
+## Tidelight Night 1.0
+
+- New dark-only theme, built from the same source as Tidelight.
+
 ## Tidelight add-on 1.1
 
 - Renamed from Tidelight Switch to Tidelight.

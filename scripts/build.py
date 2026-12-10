@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the theme XPIs from src/ and the switcher extension from switcher/.
+"""Build the theme XPIs from src/ and the add-on from switcher/.
 
 Tidelight follows the system's light or dark mode. Tidelight Day is the same
-light theme on its own: its manifest is derived from src/manifest.json, so
-there is only one copy of the colours and artwork to edit.
+light theme on its own, and Tidelight Night the same for the dark one. Their
+manifests are derived from src/manifest.json, so there is only one copy of the
+colours and artwork to edit.
 """
 from __future__ import annotations
 
@@ -21,6 +22,14 @@ DAY_VERSION = "1.1"
 DAY_DESCRIPTION = (
     "For people who like it bright. "
     "Soft blue and peach blobs drift across your toolbar, and they stay that way even at night."
+)
+
+
+NIGHT_ID = "{5d4b8845-5d00-45b9-8fb0-e3a007fa27a8}"
+NIGHT_VERSION = "1.0"
+NIGHT_DESCRIPTION = (
+    "For people who like it dim. "
+    "Soft sunset blobs drift across your toolbar, and they stay that way even in the daytime."
 )
 
 
@@ -67,6 +76,20 @@ def day_files(files: dict[str, bytes]) -> dict[str, bytes]:
     return day
 
 
+def night_files(files: dict[str, bytes]) -> dict[str, bytes]:
+    """Tidelight's dark half on its own."""
+    manifest = json.loads(files["manifest.json"])
+    manifest["theme"] = manifest.pop("dark_theme")
+    # Like Day, leave websites following the computer.
+    manifest["theme"]["properties"]["content_color_scheme"] = "system"
+    manifest.update(name="Tidelight Night", version=NIGHT_VERSION, description=NIGHT_DESCRIPTION)
+    manifest["browser_specific_settings"]["gecko"]["id"] = NIGHT_ID
+    light = ("images/drift.svg", "images/backdrop.jpg")
+    night = {name: data for name, data in files.items() if name not in light}
+    night["manifest.json"] = json.dumps(manifest, indent=2).encode()
+    return night
+
+
 def switcher_files(files: dict[str, bytes]) -> dict[str, bytes]:
     """The extension: its own code and hexagon art, plus Tidelight's art and colours."""
     manifest = json.loads(files["manifest.json"])
@@ -84,8 +107,9 @@ def main() -> None:
     files = theme_files()
     write_xpi(files, DIST / "Tidelight.xpi")
     write_xpi(day_files(files), DIST / "TidelightDay.xpi")
+    write_xpi(night_files(files), DIST / "TidelightNight.xpi")
     write_xpi(switcher_files(files), DIST / "TidelightAddon.xpi")
-    print("Built Tidelight, TidelightDay and TidelightAddon in dist/")
+    print("Built Tidelight, TidelightDay, TidelightNight and TidelightAddon in dist/")
 
 
 if __name__ == "__main__":

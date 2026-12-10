@@ -19,11 +19,11 @@ has the soft look and follows your computer.
 
 ![The Tidelight popup](docs/screenshots/switch-light.png)
 
-## Tidelight Day
+## Tidelight Day and Tidelight Night
 
-A light-only theme that stays bright even when your computer goes dark. It isn't
-listed in search. The download link will be here as soon as Mozilla has signed
-the file.
+Two plain themes that never switch. Day stays bright even when your computer goes
+dark, and Night stays dim even in the daytime. They aren't listed in search. The
+download links will be here as soon as Mozilla has signed the files.
 
 ## Building it
 
@@ -31,7 +31,7 @@ the file.
 python3 scripts/build.py
 ```
 
-You get `dist/Tidelight.xpi`, `dist/TidelightDay.xpi` and `dist/TidelightAddon.xpi`. To try one, open
+You get `dist/Tidelight.xpi`, `dist/TidelightDay.xpi`, `dist/TidelightNight.xpi` and `dist/TidelightAddon.xpi`. To try one, open
 `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on** and
 pick the file. After a rebuild, press **Reload** there. Don't copy over a loaded
 file by hand, because Firefox reads images from it as it goes and will crash.
