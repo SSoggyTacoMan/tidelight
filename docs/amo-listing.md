@@ -1,18 +1,21 @@
-# Add-on page text
+# Add-on page text: Tidelight
 
 ## Summary
 
-Follows your computer's light or dark mode. Orange and cyan hexagons by day, teal, purple and pink ones when it's dark, drifting slowly along the top of Firefox.
+Soft hexagons that drift across your toolbar. Blue and peach while your computer is in light mode, then sunset colours once it goes dark.
 
 ## Description
 
-This theme changes with your computer. Switch your system to dark mode and Firefox goes dark with it, switch back and it's light again. There's nothing to set up.
+Soft, blurry hexagons that slowly drift across the top of Firefox.
 
-In light mode you get cyan hexagons with patches of orange. In dark mode they turn teal, purple and pink, a bit like a sunset.
+It follows your computer. In light mode they're blue and peach. When your computer goes dark, they turn into sunset colours (teal, purple and pink) and Firefox goes dark with them. The preview on this page only shows the light side, so you can see both here: https://github.com/SSoggyTacoMan/tidelight#readme
 
-They're soft and blurry and slide slowly sideways behind the toolbar. If you use vertical tabs, the sidebar gets the same pattern.
+If you use vertical tabs, the colours carry on down the sidebar too.
 
-Code and changelog: https://github.com/SSoggyTacoMan/coral-drift
+Don't want it to ever go dark? Get Tidelight Day: https://addons.mozilla.org/firefox/addon/tidelight-day/
+Same light look, but it stays put. Handy if your computer switches to dark at night and you'd still like a bright Firefox.
+
+Code and changelog: https://github.com/SSoggyTacoMan/tidelight
 
 Credits
 - Light colours: "[Blur][White] LightOrange & Cyan" by Docmine17, CC BY-SA 3.0: https://addons.mozilla.org/firefox/addon/blur-white-lightorange-cyan/

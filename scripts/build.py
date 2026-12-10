@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Build the Tidelight theme XPI from src/."""
+"""Build the two theme XPIs from src/.
+
+Tidelight follows the system's light or dark mode. Tidelight Day is the same
+light theme on its own: its manifest is derived from src/manifest.json, so
+there is only one copy of the colours and artwork to edit.
+"""
 from __future__ import annotations
 
+import json
 import os
 import zipfile
 from pathlib import Path
@@ -10,8 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 
 
-def zip_dir(src: Path, out: Path) -> None:
-    """Zip src into out, atomically.
+DAY_ID = "{ad93a24a-c26b-4605-8d04-29e6dff20763}"  # its own ID, so Firefox treats it as a second theme
+DAY_VERSION = "1.0"
+DAY_DESCRIPTION = (
+    "For people who like it bright. "
+    "Soft blue and peach hexagons drift across your toolbar, and they stay that way even at night."
+)
+
+
+def write_xpi(files: dict[str, bytes], out: Path) -> None:
+    """Write files into out, atomically.
 
     Firefox memory-maps an XPI that was loaded as a temporary add-on
     (about:debugging) and reads images from it lazily. Rewriting that file in
@@ -23,22 +37,41 @@ def zip_dir(src: Path, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".tmp")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(src.rglob("*")):
-            if not path.is_file():
-                continue
-            rel = path.relative_to(src)
-            if any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
-                continue
-            archive.write(path, rel)
-        # The licence and credits live at the repo root and ship inside the theme.
-        archive.write(ROOT / "LICENSE", "LICENSE")
-        archive.write(ROOT / "CREDITS.md", "CREDITS.txt")
+        for name, data in sorted(files.items()):
+            archive.writestr(name, data)
     os.replace(tmp, out)
 
 
+def theme_files() -> dict[str, bytes]:
+    """Everything that goes into Tidelight, keyed by its path in the XPI."""
+    src = ROOT / "src"
+    files = {}
+    for path in src.rglob("*"):
+        rel = path.relative_to(src)
+        if path.is_file() and not any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
+            files[rel.as_posix()] = path.read_bytes()
+    # The licence and credits live at the repo root and ship inside the theme.
+    files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    files["CREDITS.txt"] = (ROOT / "CREDITS.md").read_bytes()
+    return files
+
+
+def day_files(files: dict[str, bytes]) -> dict[str, bytes]:
+    """Tidelight without its dark half."""
+    manifest = json.loads(files["manifest.json"])
+    del manifest["dark_theme"]
+    manifest.update(name="Tidelight Day", version=DAY_VERSION, description=DAY_DESCRIPTION)
+    manifest["browser_specific_settings"]["gecko"]["id"] = DAY_ID
+    day = {name: data for name, data in files.items() if not name.startswith("images/dark-")}
+    day["manifest.json"] = json.dumps(manifest, indent=2).encode()
+    return day
+
+
 def main() -> None:
-    zip_dir(ROOT / "src", DIST / "Tidelight.xpi")
-    print("Built dist/Tidelight.xpi")
+    files = theme_files()
+    write_xpi(files, DIST / "Tidelight.xpi")
+    write_xpi(day_files(files), DIST / "TidelightDay.xpi")
+    print("Built dist/Tidelight.xpi and dist/TidelightDay.xpi")
 
 
 if __name__ == "__main__":
