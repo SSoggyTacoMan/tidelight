@@ -1,6 +1,6 @@
 # Tidelight
 
-Soft, blurry hexagons that slowly drift across the top of Firefox.
+Soft, blurry clouds of colour that slowly drift across the top of Firefox.
 
 | Light | Dark |
 | --- | --- |

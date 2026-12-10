@@ -20,7 +20,7 @@ DAY_ID = "{ad93a24a-c26b-4605-8d04-29e6dff20763}"  # its own ID, so Firefox trea
 DAY_VERSION = "1.0"
 DAY_DESCRIPTION = (
     "For people who like it bright. "
-    "Soft blue and peach hexagons drift across your toolbar, and they stay that way even at night."
+    "Soft blue and peach colours drift across your toolbar, and they stay that way even at night."
 )
 
 

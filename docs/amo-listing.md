@@ -2,11 +2,11 @@
 
 ## Summary
 
-Soft hexagons that drift across your toolbar. Blue and peach while your computer is in light mode, then sunset colours once it goes dark.
+Soft clouds of colour that drift across your toolbar. Blue and peach while your computer is in light mode, then sunset colours once it goes dark.
 
 ## Description
 
-Soft, blurry hexagons that slowly drift across the top of Firefox.
+Soft, blurry clouds of colour that slowly drift across the top of Firefox.
 
 It follows your computer. In light mode they're blue and peach. When your computer goes dark, they turn into sunset colours (teal, purple and pink) and Firefox goes dark with them. The preview on this page only shows the light side, so you can see both here: https://github.com/SSoggyTacoMan/tidelight#readme
 

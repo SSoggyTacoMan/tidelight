@@ -2,11 +2,11 @@
 
 ## Summary
 
-For people who like it bright. Soft blue and peach hexagons drift across your toolbar, and they stay that way even at night.
+For people who like it bright. Soft blue and peach colours drift across your toolbar, and they stay that way even at night.
 
 ## Description
 
-Soft, blurry hexagons in blue and peach, slowly drifting across the top of Firefox and down the vertical tabs.
+Soft, blurry clouds of blue and peach, slowly drifting across the top of Firefox and down the vertical tabs.
 
 This one stays light. Your computer can be in dark mode and your toolbar and sidebar will still be bright. Websites keep following your computer's setting.
 
