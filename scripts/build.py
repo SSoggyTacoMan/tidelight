@@ -30,6 +30,9 @@ def zip_dir(src: Path, out: Path) -> None:
             if any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
                 continue
             archive.write(path, rel)
+        # The licence and credits live at the repo root and ship inside the theme.
+        archive.write(ROOT / "LICENSE", "LICENSE")
+        archive.write(ROOT / "CREDITS.md", "CREDITS.txt")
     os.replace(tmp, out)
 
 

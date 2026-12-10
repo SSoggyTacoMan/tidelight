@@ -20,7 +20,7 @@ Firefox 161 paints a theme's images on <body> when ``backgrounds_area`` is
   loop point never shows. Only this short strip moves, and only 24 times a
   second: Firefox redraws an animated theme image on the CPU each time it
   changes, so that is what keeps the theme light.
-* Light: Docmine17's orange and cyan as pastels, dark text on top.
+* Light: Docmine17's orange and cyan, kept light, dark text on top.
   Dark: Sunset Ambience's teal, purple and pink, evenly mixed.
 """
 from __future__ import annotations
@@ -80,17 +80,17 @@ def drift_svg(rgba: np.ndarray, duration_s: float, steps_per_s: float) -> str:
 """
 
 
-# Docmine17's light orange & cyan as pastels: the hues of
-# assets/source/light-strip.png at light-mode brightness, ordered cool -> warm,
-# so the light mode is actually light (dark text on it) and clearly differs
-# from the dark mode.
+# Docmine17's light orange & cyan, ordered cool -> warm and kept light enough for
+# dark text. The spread between neighbouring stops is deliberate: the drift is
+# only visible where brightness changes, and flat pastels looked almost still
+# next to the dark mode.
 LIGHT_PALETTE = [
-    (0.00, (100, 172, 196)),  # teal
-    (0.30, (128, 194, 212)),  # cyan: the base colour
-    (0.48, (150, 206, 220)),  # light cyan
-    (0.60, (246, 192, 152)),  # peach
-    (0.80, (240, 168, 118)),  # soft orange
-    (1.00, (236, 150, 100)),  # deeper orange
+    (0.00, (85, 162, 190)),   # deep teal
+    (0.30, (137, 201, 218)),  # cyan: the base colour
+    (0.48, (176, 220, 230)),  # pale cyan
+    (0.60, (250, 201, 163)),  # peach
+    (0.80, (242, 165, 111)),  # soft orange
+    (1.00, (230, 137, 86)),   # deeper orange
 ]
 
 
@@ -194,10 +194,9 @@ def write_surface(tile: np.ndarray, backdrop: str, drift: str) -> None:
 
 def build_light() -> None:
     # 57 x 34 hexagons of 34 px pitch: a 1938 x 1001 tile, close to Sunset's 1940.
-    # Same pattern recipe as the dark mode (Sunset-style), in light colours.
-    write_surface(hexagon_pattern(cols=57, rows=34, dx=34.0, seed=29, warm_share=0.2,
-                                  palette=LIGHT_PALETTE, noise_scales=((180, 1.0),),
-                                  blur_scale=1.2), "backdrop.jpg", "drift.svg")
+    # Same noise scales and blur as the dark mode, so both move the same way.
+    write_surface(hexagon_pattern(cols=57, rows=34, dx=34.0, seed=29, warm_share=0.3,
+                                  palette=LIGHT_PALETTE), "backdrop.jpg", "drift.svg")
 
 
 def build_dark() -> None:

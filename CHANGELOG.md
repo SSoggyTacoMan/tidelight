@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11
+
+- Light mode moves as visibly as dark mode now. The speed was already the same,
+  but the pastels were so close in brightness that you could barely see it.
+- Light mode uses the same mix and blur as dark mode, with a bit more orange.
+- Shorter, plainer description that says up front it follows your system mode.
+
 ## 1.10 — Tidelight, and a light mode that is light
 
 - Renamed from Coral Drift to Tidelight: neither mode is mostly coral any more.

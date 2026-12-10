@@ -1,64 +1,62 @@
 # Tidelight
 
-Tidelight (formerly Coral Drift) is an animated Firefox theme built on Docmine17's blurred-hexagon
-artwork. The light toolbar strip drifts sideways using an SVG animation, with
-the original colours and layout preserved.
+A Firefox theme with soft hexagons that drift along the toolbar. It follows your
+computer: switch the system to dark mode and the theme switches with it. Vertical
+tabs get the same pattern.
 
-The theme includes automatic dark mode: in dark system mode it switches to
-a Sunset Ambience look (teal, purple and pink blurred hexagons), generated
-from the same colours as Docmine17's "[Blur] Blurred Hexagons" and Sunset.
+| Light | Dark |
+| --- | --- |
+| ![Tidelight in light mode](docs/screenshots/light.png) | ![Tidelight in dark mode](docs/screenshots/dark.png) |
 
-Since 1.8 both modes are built like Sunset Ambience: vivid blurred hexagons
-(light: teal and cyan with light orange accents) cover the whole window, so the toolbar, pinned
-tabs and vertical-tabs sidebar share one seamless animated surface. No userChrome.css is needed any more.
+It used to be called Coral Drift.
 
-## Build
+**[Get it on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/tidelight/)**
 
-    python3 scripts/build.py
+## Building it
 
-This packages `src/` into `dist/Tidelight.xpi`. To regenerate the images from
-`assets/source/` (needs Pillow and numpy):
+```bash
+python3 scripts/build.py
+```
 
-    python3 scripts/make_art.py
+That writes `dist/Tidelight.xpi`. To try it, open `about:debugging`, choose
+**This Firefox**, then **Load Temporary Add-on** and pick the file. After a
+rebuild, press **Reload** there. Don't copy over a loaded XPI by hand: Firefox
+reads images from it as it goes and will crash.
 
-## Project layout
+## Changing the artwork
 
-- `src/` — the theme (light + automatic dark, whole-window seamless surface)
-- `scripts/make_art.py` — builds the strips and backdrop from the source art
-- `uninstall-userchrome.sh` — removes the sidebar CSS older versions installed
-- `assets/source/` — original Docmine17 artwork used to derive the strips
-- `dist/` — built XPI
+The images in `src/images/` are generated, so edit `scripts/make_art.py` rather
+than the files themselves.
 
-## Credits
+```bash
+python3 -m venv .venv
+.venv/bin/pip install pillow numpy
+.venv/bin/python scripts/make_art.py
+```
 
-- Light artwork: "[Blur][White] LightOrange & Cyan" by Docmine17, CC BY-SA 3.0.
-- Dark colours: "[Blur] Blurred Hexagons" by Docmine17 (CC BY 3.0), as used in Sunset Ambience.
-- Animation technique inspired by "Sunset Ambience (Animated)" by nhemauer.
-  No artwork from that theme is included.
+The colours are in `LIGHT_PALETTE` and `DARK_PALETTE`. Colours that are further
+apart in brightness make the movement easier to see.
 
-## License
+## What's where
 
-The adaptation is licensed CC BY-SA 4.0. See `LICENSE` and `CREDITS.md`.
+| Path | What it is |
+| --- | --- |
+| `src/` | the theme itself |
+| `scripts/` | build, art generator, old-version cleanup |
+| `assets/source/` | Docmine17's original images, for reference |
+| `docs/` | screenshots and the add-on page text |
 
+## Coming from 1.4 to 1.6?
 
-## Install
+Those versions added a `userChrome.css` fix that now paints over the theme.
+Remove it, then restart Firefox:
 
-### From AMO
+```bash
+./scripts/uninstall-userchrome.sh "/path/to/Firefox/Profile"
+```
 
-The theme is listed on AMO as **Tidelight** (URL slug unchanged from its old name, Coral Drift):
-https://addons.mozilla.org/en-US/firefox/addon/coral-drift/
+## Credits and licence
 
-### Local XPI
-
-Load `dist/Tidelight.xpi` temporarily via `about:debugging`, or install the signed 1.6 from AMO.
-
-Don't overwrite a loaded XPI in place (e.g. with `cp`): Firefox reads images from
-the file lazily and crashes when the file changed under it. `build.py` replaces it
-atomically; after a rebuild click **Reload** in `about:debugging`.
-
-### Upgrading from 1.4–1.6
-
-Those versions shipped a userChrome.css sidebar fix. It now paints over the
-theme, so remove it, then restart Firefox:
-
-    ./uninstall-userchrome.sh "/path/to/Firefox/Profile"
+Artwork and colours by Docmine17. The animation idea comes from nhemauer's
+Sunset Ambience (Animated). Details in [CREDITS.md](CREDITS.md). Licensed
+[CC BY-SA 4.0](LICENSE).

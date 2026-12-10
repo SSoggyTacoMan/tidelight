@@ -3,3 +3,6 @@
 *.bak-*
 node_modules/
 __pycache__/
+dist/
+.venv/
+.remember/

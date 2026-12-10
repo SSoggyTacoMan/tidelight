@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
-  "version": "1.10",
+  "version": "1.11",
   "name": "Tidelight",
-  "description": "Pastel orange and cyan blurred hexagons drifting across the whole window, Sunset Ambience style, from Docmine17's artwork. Dark mode switches to Sunset's teal, purple and pink. Works with vertical tabs.",
+  "description": "Follows your computer's light or dark mode. Orange and cyan hexagons by day, teal, purple and pink ones when it's dark, drifting slowly along the top of Firefox.",
   "theme": {
     "images": {
       "additional_backgrounds": [
