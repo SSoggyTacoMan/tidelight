@@ -22,8 +22,11 @@ has the soft look and follows your computer.
 ## Tidelight Day and Tidelight Night
 
 Two plain themes that never switch. Day stays bright even when your computer goes
-dark, and Night stays dim even in the daytime. They aren't listed in search. The
-download links will be here as soon as Mozilla has signed the files.
+dark, and Night stays dim even in the daytime. They aren't listed in search.
+
+- [Download Tidelight Day](https://github.com/SSoggyTacoMan/tidelight/releases/download/day-1.1/TidelightDay.xpi),
+  then open the file with Firefox.
+- Tidelight Night: the download link will be here once Mozilla has signed it.
 
 ## Building it
 
