@@ -1,5 +1,9 @@
 # Changelog
 
+## Tidelight add-on 1.1
+
+- Renamed from Tidelight Switch to Tidelight.
+
 ## Tidelight Switch 1.0
 
 - New add-on with a settings popup: soft blobs, slight blur or hexagons, and

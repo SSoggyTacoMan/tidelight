@@ -6,23 +6,25 @@ Soft, blurry blobs of colour that slowly drift across the top of Firefox.
 | --- | --- |
 | ![Tidelight in light mode](docs/screenshots/light.png) | ![Tidelight in dark mode](docs/screenshots/dark.png) |
 
-## Pick one
+## Get it
 
-**[Tidelight](https://addons.mozilla.org/firefox/addon/tidelight/)** follows your computer. Blue and peach
-by day, sunset colours when your system goes dark.
+**Tidelight** is the add-on with everything in it. Click its button and pick soft
+blobs, a slight blur or clear hexagons, and light, dark or whatever your computer
+is doing. The two blurred looks drift sideways. In the hexagon look the tiles
+stay put and the colour flows through them.
 
-**[Tidelight Day](https://addons.mozilla.org/firefox/addon/tidelight-day/)** is only the light half. Pick it if
-your computer goes dark at night but you'd like Firefox to stay bright. Themes
-can't offer a switch for that, which is why there are two.
+It is waiting for Mozilla's review. Until it is approved you can use the
+[Tidelight theme](https://addons.mozilla.org/firefox/addon/tidelight/), which
+has the soft look and follows your computer.
 
-## Want to choose?
+![The Tidelight popup](docs/screenshots/switch-light.png)
 
-**Tidelight Switch** is a small add-on with a popup. Pick soft blobs, a slight
-blur or clear hexagons, and light, dark or whatever your computer is doing. The
-two blurred looks drift sideways; in the hexagon look the tiles stay put and
-the colour flows through them. It lives in `switcher/`.
+## Tidelight Day
 
-![Tidelight Switch with its popup](docs/screenshots/switch-light.png)
+A light-only theme that stays bright even when your computer goes dark. It isn't
+listed in search, so get it here:
+[download Tidelight Day](https://github.com/SSoggyTacoMan/tidelight/releases/download/day-1.1/TidelightDay.xpi),
+then open the file with Firefox.
 
 ## Building it
 
@@ -30,7 +32,7 @@ the colour flows through them. It lives in `switcher/`.
 python3 scripts/build.py
 ```
 
-You get `dist/Tidelight.xpi`, `dist/TidelightDay.xpi` and `dist/TidelightSwitch.xpi`. To try one, open
+You get `dist/Tidelight.xpi`, `dist/TidelightDay.xpi` and `dist/TidelightAddon.xpi`. To try one, open
 `about:debugging`, choose **This Firefox**, then **Load Temporary Add-on** and
 pick the file. After a rebuild, press **Reload** there. Don't copy over a loaded
 file by hand, because Firefox reads images from it as it goes and will crash.
@@ -68,7 +70,7 @@ in brightness, the easier the movement is to see.
 | Path | What it is |
 | --- | --- |
 | `src/` | the theme itself (Tidelight Day is built from it too) |
-| `switcher/` | Tidelight Switch, plus its hexagon art |
+| `switcher/` | the add-on, plus its hexagon art |
 | `scripts/` | build, art generator, old version cleanup |
 | `assets/source/` | Docmine17's original images, for reference |
 | `docs/` | screenshots and the add-on page text |

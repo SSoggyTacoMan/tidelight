@@ -84,8 +84,8 @@ def main() -> None:
     files = theme_files()
     write_xpi(files, DIST / "Tidelight.xpi")
     write_xpi(day_files(files), DIST / "TidelightDay.xpi")
-    write_xpi(switcher_files(files), DIST / "TidelightSwitch.xpi")
-    print("Built Tidelight, TidelightDay and TidelightSwitch in dist/")
+    write_xpi(switcher_files(files), DIST / "TidelightAddon.xpi")
+    print("Built Tidelight, TidelightDay and TidelightAddon in dist/")
 
 
 if __name__ == "__main__":

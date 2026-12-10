@@ -34,7 +34,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "images"
-HEX_OUT = ROOT / "switcher" / "images"  # sharper art, only used by Tidelight Switch
+HEX_OUT = ROOT / "switcher" / "images"  # sharper art, only used by the add-on
 HEX_BLUR = 0.06  # barely smoothed, to match the crisp animated hexagons
 SLIGHT_BLUR = 0.45  # shapes show, edges stay soft
 SLIGHT_SPEED_PX_PER_S = 48.0  # exactly 2 px per step, so no uneven jumps
@@ -254,7 +254,7 @@ def build(recipe: dict, prefix: str) -> None:
 
 
 def build_switcher(recipe: dict, prefix: str) -> None:
-    """The two sharper looks that only Tidelight Switch offers."""
+    """The two sharper looks that only the add-on offers."""
     slight = hexagon_pattern(**recipe, blur_scale=SLIGHT_BLUR)
     write_surface(slight, f"{prefix}backdrop-slight.jpg", f"{prefix}drift-slight.svg",
                   HEX_OUT, SLIGHT_SPEED_PX_PER_S)

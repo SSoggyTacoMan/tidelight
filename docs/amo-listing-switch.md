@@ -1,4 +1,4 @@
-# Add-on page text: Tidelight Switch
+# Add-on page text: Tidelight (the add-on)
 
 ## Summary
 
