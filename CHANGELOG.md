@@ -1,5 +1,16 @@
 # Changelog
 
+## Tidelight Switch 1.0
+
+- New add-on with a settings popup: soft blobs, slight blur or hexagons, and
+  light, dark or following the computer.
+- Hexagons stay in place while colour flows through them.
+
+## 1.12 and Tidelight Day 1.1
+
+- New icon for all three add-ons: soft blobs from the artwork, light drifting
+  into dark.
+
 ## Tidelight Day 1.0
 
 - New light-only theme, built from the same source as Tidelight.

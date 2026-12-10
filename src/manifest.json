@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "version": "1.11",
+  "version": "1.12",
   "name": "Tidelight",
   "description": "Soft blobs of colour that drift across your toolbar. Blue and peach while your computer is in light mode, then sunset colours once it goes dark.",
   "theme": {

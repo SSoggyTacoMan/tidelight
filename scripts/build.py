@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the two theme XPIs from src/.
+"""Build the theme XPIs from src/ and the switcher extension from switcher/.
 
 Tidelight follows the system's light or dark mode. Tidelight Day is the same
 light theme on its own: its manifest is derived from src/manifest.json, so
@@ -17,7 +17,7 @@ DIST = ROOT / "dist"
 
 
 DAY_ID = "{ad93a24a-c26b-4605-8d04-29e6dff20763}"  # its own ID, so Firefox treats it as a second theme
-DAY_VERSION = "1.0"
+DAY_VERSION = "1.1"
 DAY_DESCRIPTION = (
     "For people who like it bright. "
     "Soft blue and peach blobs drift across your toolbar, and they stay that way even at night."
@@ -67,11 +67,25 @@ def day_files(files: dict[str, bytes]) -> dict[str, bytes]:
     return day
 
 
+def switcher_files(files: dict[str, bytes]) -> dict[str, bytes]:
+    """The extension: its own code and hexagon art, plus Tidelight's art and colours."""
+    manifest = json.loads(files["manifest.json"])
+    themes = {"light": manifest["theme"], "dark": manifest["dark_theme"]}
+    out = {name: data for name, data in files.items() if name != "manifest.json"}
+    root = ROOT / "switcher"
+    for path in root.rglob("*"):
+        if path.is_file() and not path.name.startswith("."):
+            out[path.relative_to(root).as_posix()] = path.read_bytes()
+    out["themes.json"] = json.dumps(themes).encode()
+    return out
+
+
 def main() -> None:
     files = theme_files()
     write_xpi(files, DIST / "Tidelight.xpi")
     write_xpi(day_files(files), DIST / "TidelightDay.xpi")
-    print("Built dist/Tidelight.xpi and dist/TidelightDay.xpi")
+    write_xpi(switcher_files(files), DIST / "TidelightSwitch.xpi")
+    print("Built Tidelight, TidelightDay and TidelightSwitch in dist/")
 
 
 if __name__ == "__main__":

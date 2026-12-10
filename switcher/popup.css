@@ -1,0 +1,34 @@
+:root { color-scheme: light dark; font: message-box; --accent: #2e7f9e; --line: rgb(128 128 128 / 0.3); }
+@media (prefers-color-scheme: dark) { :root { --accent: #f4a873; } }
+body { margin: 0; width: 272px; }
+form { padding: 14px; }
+header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.15em; margin-bottom: 12px; }
+fieldset { border: 0; margin: 0 0 12px; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; opacity: 0.7; }
+label { position: relative; cursor: pointer; text-align: center; }
+/* The radios stay focusable and readable by screen readers, just not drawn. */
+input { position: absolute; opacity: 0; pointer-events: none; }
+
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.looks legend { grid-column: 1 / -1; }
+.swatch {
+  display: block; height: 54px; margin-bottom: 5px; border-radius: 8px;
+  background: url(images/backdrop.jpg) -160px -256px / 646px;
+  outline: 1px solid var(--line); outline-offset: -1px;
+}
+.swatch.slight { background-image: url(images/backdrop-slight.jpg); }
+.swatch.hex { background-image: url(images/backdrop-hex.jpg); }
+body.dark .swatch.soft { background-image: url(images/dark-backdrop.jpg); }
+body.dark .swatch.slight { background-image: url(images/dark-backdrop-slight.jpg); }
+body.dark .swatch.hex { background-image: url(images/dark-backdrop-hex.jpg); }
+input:checked + .swatch { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.segments { display: grid; grid-template-columns: repeat(3, 1fr); }
+.segments legend { grid-column: 1 / -1; }
+.segments span { display: block; padding: 6px 0; border: 1px solid var(--line); border-left-width: 0; }
+.segments label:nth-of-type(1) span { border-left-width: 1px; border-radius: 7px 0 0 7px; }
+.segments label:nth-of-type(3) span { border-radius: 0 7px 7px 0; }
+.segments input:checked + span { background: var(--accent); border-color: var(--accent); color: Canvas; font-weight: 600; }
+
+input:focus-visible + .swatch, input:focus-visible + span { box-shadow: 0 0 0 3px rgb(80 150 255 / 0.7); }
+p { margin: -4px 0 0; opacity: 0.6; font-size: 0.9em; }

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Tidelight Switch</title>
+<link rel="stylesheet" href="popup.css">
+<form>
+  <header><img src="images/icon48.png" alt="" width="22" height="22"> Tidelight</header>
+
+  <fieldset class="looks">
+    <legend>Look</legend>
+    <label><input type="radio" name="shapes" value="soft"><span class="swatch soft"></span>Soft</label>
+    <label><input type="radio" name="shapes" value="slight"><span class="swatch slight"></span>Slight blur</label>
+    <label><input type="radio" name="shapes" value="hex"><span class="swatch hex"></span>Hexagons</label>
+  </fieldset>
+
+  <fieldset class="segments">
+    <legend>Colours</legend>
+    <label><input type="radio" name="colours" value="auto"><span>Auto</span></label>
+    <label><input type="radio" name="colours" value="light"><span>Light</span></label>
+    <label><input type="radio" name="colours" value="dark"><span>Dark</span></label>
+  </fieldset>
+  <p>Auto follows your computer.</p>
+</form>
+<script src="popup.js"></script>

@@ -34,6 +34,11 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "src" / "images"
+HEX_OUT = ROOT / "switcher" / "images"  # sharper art, only used by Tidelight Switch
+HEX_BLUR = 0.06  # barely smoothed, to match the crisp animated hexagons
+SLIGHT_BLUR = 0.45  # shapes show, edges stay soft
+SLIGHT_SPEED_PX_PER_S = 48.0  # exactly 2 px per step, so no uneven jumps
+HEX_STEPS_PER_CELL = 12  # one hexagon width per second, redrawn 12 times a second
 
 SPEED_PX_PER_S = 70.0       # visible drift; ~2.9 px per update at STEPS_PER_S
 STEPS_PER_S = 24            # image updates per second (see drift_svg)
@@ -136,7 +141,8 @@ def periodic_noise(w: int, h: int, scale: float, rng: np.random.Generator) -> np
 def hexagon_pattern(cols: int, rows: int, dx: float, seed: int, warm_share: float = WARM_SHARE,
                     palette=LIGHT_PALETTE, gain: float = 1.0,
                     noise_scales=NOISE_SCALES,
-                    blur_scale: float = BLUR_SCALE) -> np.ndarray:
+                    blur_scale: float = BLUR_SCALE,
+                    cells: list | None = None) -> np.ndarray:
     """Sunset-style tile: small hexagons coloured from tiling noise through the
     light palette, softly blurred. Tiles seamlessly in both directions.
 
@@ -172,6 +178,8 @@ def hexagon_pattern(cols: int, rows: int, dx: float, seed: int, warm_share: floa
             r, c = row % rows, col % cols             # wrap: the tile repeats
             t = noise[int(cy) % h, int(cx) % w] + jitter[r, c]
             colour = tuple(int(v) for v in palette_map(np.array(np.clip(t, 0, 1)), palette))
+            if cells is not None and 0 <= row < rows and 0 <= col < cols:
+                cells[row][col] = colour
             draw.polygon([(margin + cx + radius * x, margin + cy + radius * y) for x, y in corners],
                          fill=colour)
     canvas = canvas.filter(ImageFilter.GaussianBlur(radius * blur_scale))
@@ -179,36 +187,113 @@ def hexagon_pattern(cols: int, rows: int, dx: float, seed: int, warm_share: floa
     return tile * gain
 
 
-def write_surface(tile: np.ndarray, backdrop: str, drift: str) -> None:
+def write_surface(tile: np.ndarray, backdrop: str, drift: str, out: Path = OUT,
+                  speed: float = SPEED_PX_PER_S) -> None:
     """Save the static tile as the window backdrop, and its own top rows as the
     drifting strip that fades into it (Sunset's setup: top and sidebar are one
     texture)."""
     Image.fromarray(np.clip(tile + 0.5, 0, 255).astype(np.uint8)).save(
-        OUT / backdrop, "JPEG", quality=90, optimize=True, progressive=True
+        out / backdrop, "JPEG", quality=90, optimize=True, progressive=True
     )
     strip = tile[:STRIP_HEIGHT]
     alpha = bottom_fade(STRIP_HEIGHT, solid=STRIP_SOLID)[:, None, None] * 255.0
     rgba = np.concatenate([strip, np.broadcast_to(alpha, (STRIP_HEIGHT, strip.shape[1], 1))], axis=2)
-    (OUT / drift).write_text(drift_svg(rgba, strip.shape[1] / SPEED_PX_PER_S, STEPS_PER_S), encoding="utf-8")
+    (out / drift).write_text(drift_svg(rgba, strip.shape[1] / speed, STEPS_PER_S), encoding="utf-8")
 
 
-def build_light() -> None:
-    # 57 x 34 hexagons of 34 px pitch: a 1938 x 1001 tile, close to Sunset's 1940.
-    # Same noise scales and blur as the dark mode, so both move the same way.
-    write_surface(hexagon_pattern(cols=57, rows=34, dx=34.0, seed=29, warm_share=0.3,
-                                  palette=LIGHT_PALETTE), "backdrop.jpg", "drift.svg")
+def flow_svg(cells: list, dx: float, height: int, solid: int) -> str:
+    """Hexagons that stay put while their colours travel through them.
+
+    Sliding the strip, as the soft looks do, leaves doubled edges where a sharp
+    grid fades into the still one below. Here only the colour moves: each row has
+    one set of keyframes holding its cells' colours, and every hexagon starts
+    one cell later than its neighbour. steps() keeps it to a few redraws a
+    second."""
+    cols = len(cells[0])
+    width = round(cols * dx)
+    radius = dx / np.sqrt(3)
+    dy = 1.5 * radius
+    corners = " ".join(
+        f"{(radius + 0.5) * np.cos(np.pi / 6 + k * np.pi / 3):.2f},"
+        f"{(radius + 0.5) * np.sin(np.pi / 6 + k * np.pi / 3):.2f}" for k in range(6))
+    rows = int(height / dy) + 2
+    css, shapes = [], []
+    for row in range(rows):
+        frames = "".join(
+            f"{100 * i / cols:.4f}%{{fill:#{bytes(cells[row][i % cols]).hex()}}}"
+            for i in range(cols + 1))
+        css.append(f"@keyframes r{row}{{{frames}}}"
+                   f".r{row}{{animation:r{row} {cols}s steps({HEX_STEPS_PER_CELL}) infinite}}")
+        for col in range(-1, cols + 1):
+            x = col * dx + (dx / 2 if row % 2 else 0)
+            shapes.append(f'<polygon class="r{row}" points="{corners}" '
+                          f'transform="translate({x:.2f} {row * dy:.2f})" '
+                          f'style="animation-delay:-{col % cols}s"/>')
+    alpha = bottom_fade(height, solid)
+    stops = "".join(f'<stop offset="{y / (height - 1):.3f}" stop-color="#fff" stop-opacity="{alpha[y]:.3f}"/>'
+                    for y in range(0, height, 5))
+    stops += '<stop offset="1" stop-color="#fff" stop-opacity="0"/>'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+<style>{"".join(css)}</style>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient>
+<mask id="m"><rect width="{width}" height="{height}" fill="url(#g)"/></mask>
+<g mask="url(#m)">{"".join(shapes)}</g>
+</svg>
+"""
 
 
-def build_dark() -> None:
-    # Sunset Ambience look: same tile geometry, its palette, evenly mixed.
-    tile = hexagon_pattern(cols=57, rows=34, dx=34.0, seed=29, warm_share=0.5,
-                           palette=DARK_PALETTE, gain=1.0)
-    write_surface(tile, "dark-backdrop.jpg", "dark-drift.svg")
+# 57 x 34 hexagons of 34 px pitch: a 1938 x 1001 tile, close to Sunset's 1940.
+# Both modes use the same grid, noise and blur, so they move the same way.
+TILE = dict(cols=57, rows=34, dx=34.0, seed=29)
+LIGHT = dict(TILE, warm_share=0.3, palette=LIGHT_PALETTE)
+DARK = dict(TILE, warm_share=0.5, palette=DARK_PALETTE)  # Sunset's colours, evenly mixed
+
+
+def build(recipe: dict, prefix: str) -> None:
+    write_surface(hexagon_pattern(**recipe), f"{prefix}backdrop.jpg", f"{prefix}drift.svg")
+
+
+def build_switcher(recipe: dict, prefix: str) -> None:
+    """The two sharper looks that only Tidelight Switch offers."""
+    slight = hexagon_pattern(**recipe, blur_scale=SLIGHT_BLUR)
+    write_surface(slight, f"{prefix}backdrop-slight.jpg", f"{prefix}drift-slight.svg",
+                  HEX_OUT, SLIGHT_SPEED_PX_PER_S)
+
+    cells = [[None] * recipe["cols"] for _ in range(recipe["rows"])]
+    clear = hexagon_pattern(**recipe, blur_scale=HEX_BLUR, cells=cells)
+    Image.fromarray(np.clip(clear + 0.5, 0, 255).astype(np.uint8)).save(
+        HEX_OUT / f"{prefix}backdrop-hex.jpg", "JPEG", quality=90, optimize=True, progressive=True)
+    (HEX_OUT / f"{prefix}drift-hex.svg").write_text(
+        flow_svg(cells, recipe["dx"], STRIP_HEIGHT, STRIP_SOLID), encoding="utf-8")
+
+
+ICON_CROP = (400, 720, 660, 980)  # a patch of the soft backdrop with both blue and peach
+
+
+def build_icons() -> None:
+    """The soft artwork itself: light blobs drifting into dark ones.
+
+    Reads the backdrops, so it has to run after they are written."""
+    size = 1024  # drawn large, then scaled down for smooth edges
+    light, dark = (Image.open(OUT / f"{prefix}backdrop.jpg").convert("RGB")
+                   .crop(ICON_CROP).resize((size, size), Image.LANCZOS)
+                   for prefix in ("", "dark-"))
+    lower = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(lower).polygon([(size, 0), (size, size), (0, size)], fill=255)
+    icon = Image.composite(dark, light, lower.filter(ImageFilter.GaussianBlur(60)))
+    corners = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(corners).rounded_rectangle((0, 0, size - 1, size - 1), radius=210, fill=255)
+    icon.putalpha(corners)
+    for px in (16, 32, 48, 96, 128):
+        icon.resize((px, px), Image.LANCZOS).save(OUT / f"icon{px}.png", optimize=True)
 
 
 def main() -> None:
-    build_light()
-    build_dark()
+    HEX_OUT.mkdir(parents=True, exist_ok=True)
+    for recipe, prefix in ((LIGHT, ""), (DARK, "dark-")):
+        build(recipe, prefix)
+        build_switcher(recipe, prefix)
+    build_icons()
     for name in ("drift.svg", "backdrop.jpg", "dark-drift.svg", "dark-backdrop.jpg"):
         print(f"{name}: {(OUT / name).stat().st_size // 1024} KiB")
 
