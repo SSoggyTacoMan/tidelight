@@ -26,7 +26,8 @@ dark, and Night stays dim even in the daytime. They aren't listed in search.
 
 - [Download Tidelight Day](https://github.com/SSoggyTacoMan/tidelight/releases/download/day-1.1/TidelightDay.xpi),
   then open the file with Firefox.
-- Tidelight Night: the download link will be here once Mozilla has signed it.
+- [Download Tidelight Night](https://github.com/SSoggyTacoMan/tidelight/releases/download/night-1.0/TidelightNight.xpi),
+  then open the file with Firefox.
 
 ## Building it
 
