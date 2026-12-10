@@ -1,10 +1,12 @@
-# Add-on page text: Tidelight
+# Add-on page text: Tidelight Classic
 
 ## Summary
 
-Soft blobs of colour that drift across your toolbar. Blue and peach while your computer is in light mode, then sunset colours once it goes dark.
+The simple one, nothing to set up. Soft blobs of colour drift across your toolbar, blue and peach by day and sunset colours once your computer goes dark.
 
 ## Description
+
+This is the plain theme. Install it and you're done, there is nothing to set. A Tidelight Theme with settings (how blurry, and light, dark or automatic) is on its way as a separate add-on.
 
 Soft, blurry blobs of colour that slowly drift across the top of Firefox.
 

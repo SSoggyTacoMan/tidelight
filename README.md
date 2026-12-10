@@ -8,14 +8,14 @@ Soft, blurry blobs of colour that slowly drift across the top of Firefox.
 
 ## Get it
 
-**Tidelight** is the add-on with everything in it. Click its button and pick soft
+**Tidelight Theme** is the one with everything in it. It's listed as an add-on only because ordinary themes can't have settings. Click its button and pick soft
 blobs, a slight blur or clear hexagons, and light, dark or whatever your computer
 is doing. The two blurred looks drift sideways. In the hexagon look the tiles
 stay put and the colour flows through them.
 
 It is waiting for Mozilla's review. Until it is approved you can use the
-[Tidelight theme](https://addons.mozilla.org/firefox/addon/tidelight/), which
-has the soft look and follows your computer.
+[Tidelight Classic](https://addons.mozilla.org/firefox/addon/tidelight/) theme, which
+has the soft look, follows your computer and has nothing to set.
 
 ![The Tidelight popup](docs/screenshots/switch-light.png)
 

@@ -1,10 +1,12 @@
-# Add-on page text: Tidelight (the add-on)
+# Add-on page text: Tidelight Theme
 
 ## Summary
 
-Soft blobs of colour drifting across your toolbar, with a little switch. Choose how blurry they are, and light, dark or whatever your computer is doing.
+An animated Firefox theme with settings. Soft blobs of colour drift across your toolbar: choose how blurry, and light, dark or same as your computer.
 
 ## Description
+
+This is a theme for Firefox, with a settings button. It sits under add-ons only because ordinary themes can't have settings. If you'd rather not set anything up, Tidelight Classic is the plain version of the same soft look: https://addons.mozilla.org/firefox/addon/tidelight/
 
 Soft, blurry blobs of colour that slowly drift across the top of Firefox and down the vertical tabs.
 
@@ -15,8 +17,6 @@ Click the button in your toolbar to change how it looks:
 - Hexagons shows the tiles underneath. They stay put while the colour flows through them.
 
 Colours can follow your computer, or stay light or dark whatever it does. Websites keep following your computer either way.
-
-Why is this an add-on and not a theme? A theme can't have settings.
 
 It only changes how Firefox looks. It doesn't read your pages and doesn't send anything anywhere.
 
