@@ -3,16 +3,44 @@
   "name": "Tidelight",
   "version": "1.1",
   "description": "Soft blobs of colour that drift across your toolbar. You pick how blurry they are, and whether they are light, dark or match your computer.",
-  "permissions": ["theme", "storage"],
-  "background": { "scripts": ["background.js"] },
+  "permissions": [
+    "theme",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "vendor/sentry.bundle.tracing.min.js",
+      "sentry-config.js",
+      "sentry-init.js",
+      "background.js"
+    ]
+  },
   "browser_action": {
     "default_title": "Tidelight",
     "default_popup": "popup.html",
-    "default_icon": { "16": "images/icon16.png", "32": "images/icon32.png", "48": "images/icon48.png" }
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png"
+    }
   },
-  "options_ui": { "page": "popup.html" },
-  "icons": { "48": "images/icon48.png", "96": "images/icon96.png", "128": "images/icon128.png" },
+  "options_ui": {
+    "page": "popup.html"
+  },
+  "icons": {
+    "48": "images/icon48.png",
+    "96": "images/icon96.png",
+    "128": "images/icon128.png"
+  },
   "browser_specific_settings": {
-    "gecko": { "id": "{dac9a293-2a8d-4052-a39b-94ef4986bfeb}", "data_collection_permissions": { "required": ["none"] } }
-  }
+    "gecko": {
+      "id": "{dac9a293-2a8d-4052-a39b-94ef4986bfeb}",
+      "data_collection_permissions": {
+        "required": [
+          "technicalAndInteraction"
+        ]
+      }
+    }
+  },
+  "content_security_policy": "script-src 'self'; object-src 'self'; connect-src 'self' https://o4512544192856064.ingest.de.sentry.io"
 }
