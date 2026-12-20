@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13 and Tidelight Still 1.0
+
+- Drift updates 12 times a second instead of 24: same look, about a third of
+  the idle CPU (24/s ≈ 26% of a core, 12/s ≈ 8.5% in an empty window).
+- New Tidelight Still theme: Tidelight's light and dark looks, without the
+  animation.
+
 ## Tidelight Night 1.0
 
 - New dark-only theme, built from the same source as Tidelight.

@@ -15,11 +15,15 @@ Firefox 161 paints a theme's images on <body> when ``backgrounds_area`` is
   (``backdrop.jpg`` / ``dark-backdrop.jpg``), repeated over the window.
 * The drifting strip (``drift.svg`` / ``dark-drift.svg``) is that same tile's
   top 56 rows, fading out at the bottom into the static tile, slid left by
-  exactly one tile width in small whole-pixel steps, 24 a second. Because the strip is the tile
+  exactly one tile width in small whole-pixel steps, 12 a second. Because the strip is the tile
   itself, there is no seam, no colour jump between top and sidebar, and the
-  loop point never shows. Only this short strip moves, and only 24 times a
+  loop point never shows. Only this short strip moves, and only 12 times a
   second: Firefox redraws an animated theme image on the CPU each time it
-  changes, so that is what keeps the theme light.
+  changes, so the update rate is the whole cost (measured on an empty window,
+  Firefox 162 on macOS 27.2: 24 updates/s = ~26% of a core idle, 12/s = ~8.5%,
+  8/s = ~6-8%, 6/s = ~5.2%; static = ~0%). 12/s is the knee: each step is
+  5.8 px against a ~20 px blur, so the motion still reads as smooth, while
+  dropping to 8 or 6 saves almost nothing more and makes the steps visible.
 * Light: Docmine17's orange and cyan, kept light, dark text on top.
   Dark: Sunset Ambience's teal, purple and pink, evenly mixed.
 """
@@ -37,11 +41,12 @@ OUT = ROOT / "src" / "images"
 HEX_OUT = ROOT / "switcher" / "images"  # sharper art, only used by the add-on
 HEX_BLUR = 0.06  # barely smoothed, to match the crisp animated hexagons
 SLIGHT_BLUR = 0.45  # shapes show, edges stay soft
-SLIGHT_SPEED_PX_PER_S = 48.0  # exactly 2 px per step, so no uneven jumps
+SLIGHT_SPEED_PX_PER_S = 48.0  # 4 px per step at STEPS_PER_S, no uneven jumps
 HEX_STEPS_PER_CELL = 12  # one hexagon width per second, redrawn 12 times a second
 
-SPEED_PX_PER_S = 70.0       # visible drift; ~2.9 px per update at STEPS_PER_S
-STEPS_PER_S = 24            # image updates per second (see drift_svg)
+SPEED_PX_PER_S = 70.0       # visible drift; ~5.8 px per update at STEPS_PER_S
+STEPS_PER_S = 12            # image updates per second (see drift_svg). Was 24;
+                            # 12 keeps the drift smooth for ~1/3 of the CPU.
 STRIP_HEIGHT = 56           # moving strip: toolbar height plus a fade (was 130)
 STRIP_SOLID = 34            # rows fully opaque before the fade starts
 
