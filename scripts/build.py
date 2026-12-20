@@ -32,6 +32,13 @@ NIGHT_DESCRIPTION = (
     "Soft sunset blobs drift across your toolbar, and they stay that way even in the daytime."
 )
 
+STILL_ID = "{112ad97d-e57a-4575-a8a5-c8b28cfa5f80}"  # its own ID, so it can sit next to Tidelight
+STILL_VERSION = "1.0"
+STILL_DESCRIPTION = (
+    "Tidelight without the motion: soft blue and peach blobs at rest, "
+    "turning to sunset colours when your computer goes dark."
+)
+
 
 def write_xpi(files: dict[str, bytes], out: Path) -> None:
     """Write files into out, atomically.
@@ -90,6 +97,28 @@ def night_files(files: dict[str, bytes]) -> dict[str, bytes]:
     return night
 
 
+def still_files(files: dict[str, bytes]) -> dict[str, bytes]:
+    """Tidelight with no animation: one still backdrop, following light/dark.
+
+    Drops the SVG strips and keeps only the full backdrop tile, which is the
+    same picture the drifting strip starts from, repeated over the window.
+    Nothing is repainted after first paint, so Firefox idles at ~0% CPU.
+    """
+    manifest = json.loads(files["manifest.json"])
+    for key in ("theme", "dark_theme"):
+        theme = manifest[key]
+        theme["images"]["additional_backgrounds"] = [theme["images"]["additional_backgrounds"][1]]
+        props = theme["properties"]
+        for prop in ("additional_backgrounds_alignment", "additional_backgrounds_tiling",
+                     "additional_backgrounds_size"):
+            props[prop] = [props[prop][1]]
+    manifest.update(name="Tidelight Still", version=STILL_VERSION, description=STILL_DESCRIPTION)
+    manifest["browser_specific_settings"]["gecko"]["id"] = STILL_ID
+    still = {name: data for name, data in files.items() if "drift" not in name}
+    still["manifest.json"] = json.dumps(manifest, indent=2).encode()
+    return still
+
+
 def switcher_files(files: dict[str, bytes]) -> dict[str, bytes]:
     """The extension: its own code and hexagon art, plus Tidelight's art and colours."""
     manifest = json.loads(files["manifest.json"])
@@ -108,8 +137,9 @@ def main() -> None:
     write_xpi(files, DIST / "Tidelight.xpi")
     write_xpi(day_files(files), DIST / "TidelightDay.xpi")
     write_xpi(night_files(files), DIST / "TidelightNight.xpi")
+    write_xpi(still_files(files), DIST / "TidelightStill.xpi")
     write_xpi(switcher_files(files), DIST / "TidelightAddon.xpi")
-    print("Built Tidelight, TidelightDay, TidelightNight and TidelightAddon in dist/")
+    print("Built Tidelight, TidelightDay, TidelightNight, TidelightStill and TidelightAddon in dist/")
 
 
 if __name__ == "__main__":

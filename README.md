@@ -19,6 +19,11 @@ has the soft look, follows your computer and has nothing to set.
 
 ![The Tidelight popup](docs/screenshots/switch-light.png)
 
+## Tidelight Still
+
+Same soft blobs and the same light/dark switching, with the drift turned off:
+nothing moves, so Firefox has nothing to redraw. Built as `dist/TidelightStill.xpi`.
+
 ## Tidelight Day and Tidelight Night
 
 Two plain themes that never switch. Day stays bright even when your computer goes
