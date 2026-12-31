@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "test": "node --test 'tests/js/*.test.js' && python3 -m unittest discover -s tests/python -v",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='switcher/*.js' --test-coverage-exclude='switcher/sentry-*.js' 'tests/js/*.test.js' && python3 -m coverage run --include=scripts/build.py -m unittest discover -s tests/python && python3 -m coverage report -m"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='switcher/*.js' --test-coverage-exclude='switcher/sentry-*.js' 'tests/js/*.test.js' && python3 -m coverage run --include='scripts/*.py' -m unittest discover -s tests/python && python3 -m coverage report -m"
   }
 }
