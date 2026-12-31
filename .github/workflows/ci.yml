@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python dependencies
+        run: "pip install --only-binary :all: --require-hashes -r requirements-ci.txt"
+      - name: JS tests with coverage
+        run: node --test --experimental-test-coverage --test-coverage-include='switcher/*.js' --test-coverage-exclude='switcher/sentry-*.js' 'tests/js/*.test.js'
+      - name: Python tests with coverage
+        run: |
+          python -m coverage run --include='scripts/*.py' -m unittest discover -s tests/python -v
+          python -m coverage report -m
+      - name: Build smoke test
+        run: python scripts/build.py
