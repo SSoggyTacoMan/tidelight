@@ -116,6 +116,16 @@ class RealSourcesTest(unittest.TestCase):
             out = variant(files)
             json.loads(out["manifest.json"])
 
+    def test_night_drops_the_real_light_art(self):
+        # night_files hardcodes the light art names; catch a rename in src/manifest.json.
+        files = build.theme_files()
+        light_art = json.loads(files["manifest.json"])["theme"]["images"]["additional_backgrounds"]
+        night = build.night_files(files)
+        for path in light_art:
+            self.assertNotIn(path, night)
+        for path in manifest_of(night)["theme"]["images"]["additional_backgrounds"]:
+            self.assertIn(path, night)
+
     def test_switcher_art_exists_for_every_shape(self):
         # background.js rewrites images to "<name>-<shape>.<ext>"; each must ship.
         out = build.switcher_files(build.theme_files())

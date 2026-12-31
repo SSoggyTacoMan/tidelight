@@ -5,17 +5,22 @@ const { makeMediaQueryList, makeBrowser, loadScript, makeThemes } = require("./h
 function setup({ storage = {}, systemDark = false } = {}) {
   const { browser, calls, fireStorageChanged } = makeBrowser(storage);
   const media = makeMediaQueryList(systemDark);
-  const fetch = () => Promise.resolve({ json: () => Promise.resolve(makeThemes()) });
+  const fetched = [];
+  const fetch = (url) => {
+    fetched.push(url);
+    return Promise.resolve({ json: () => Promise.resolve(makeThemes()) });
+  };
   loadScript("switcher/background.js", { browser, matchMedia: () => media, fetch });
-  return { calls, media, fireStorageChanged, storage: browser.storage.local };
+  return { calls, media, fetched, fireStorageChanged, storage: browser.storage.local };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 const backgrounds = (calls, i = 0) => calls.themeUpdates[i].images.additional_backgrounds;
 
 test("auto + light system applies the light theme following the system", async () => {
-  const { calls } = setup({ systemDark: false });
+  const { calls, fetched } = setup({ systemDark: false });
   await settle();
+  assert.deepEqual(fetched, ["themes.json"]);
   assert.equal(calls.themeUpdates.length, 1);
   assert.equal(backgrounds(calls)[0], "images/drift.svg");
   assert.equal(calls.themeUpdates[0].properties.color_scheme, "system");

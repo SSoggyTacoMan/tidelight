@@ -1,5 +1,6 @@
 // Loads a plain-script extension file with mocked browser globals. Each call
 // gets clean mocks so tests don't share state.
+const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -107,20 +108,11 @@ function loadScript(relativePath, globals) {
   require(filename);
 }
 
-// The real themes.json the build produces (subset matching src/manifest.json).
+// themes.json exactly as scripts/build.py's switcher_files() derives it from
+// src/manifest.json, freshly parsed so background.js can't mutate a shared copy.
 function makeThemes() {
-  return {
-    light: {
-      images: { additional_backgrounds: ["images/drift.svg", "images/backdrop.jpg"] },
-      properties: { color_scheme: "light", content_color_scheme: "light" },
-    },
-    dark: {
-      images: {
-        additional_backgrounds: ["images/dark-drift.svg", "images/dark-backdrop.jpg"],
-      },
-      properties: { color_scheme: "dark", content_color_scheme: "dark" },
-    },
-  };
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "src/manifest.json"), "utf8"));
+  return { light: manifest.theme, dark: manifest.dark_theme };
 }
 
-module.exports = { makeMediaQueryList, makeBrowser, makeDocument, loadScript, makeThemes };
+module.exports = { ROOT, makeMediaQueryList, makeBrowser, makeDocument, loadScript, makeThemes };

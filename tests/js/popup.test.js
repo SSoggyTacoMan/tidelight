@@ -1,6 +1,18 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { makeMediaQueryList, makeBrowser, makeDocument, loadScript } = require("./helpers");
+const { ROOT, makeMediaQueryList, makeBrowser, makeDocument, loadScript } = require("./helpers");
+
+// The DOM mock trusts that popup.html has these radios; check the real file.
+test("popup.html has a radio for every choice popup.js and background.js handle", () => {
+  const html = fs.readFileSync(path.join(ROOT, "switcher/popup.html"), "utf8");
+  const radios = {};
+  for (const [, name, value] of html.matchAll(/type="radio" name="(\w+)" value="(\w+)"/g)) {
+    (radios[name] ??= []).push(value);
+  }
+  assert.deepEqual(radios, { shapes: ["soft", "slight", "hex"], colours: ["auto", "light", "dark"] });
+});
 
 function setup({ storage = {}, systemDark = false } = {}) {
   const { browser, calls } = makeBrowser(storage);
