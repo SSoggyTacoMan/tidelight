@@ -1,8 +1,6 @@
-// Loads a plain-script extension file in a fresh vm context with mocked
-// browser globals. Each call gets clean mocks so tests don't share state.
-const fs = require("node:fs");
+// Loads a plain-script extension file with mocked browser globals. Each call
+// gets clean mocks so tests don't share state.
 const path = require("node:path");
-const vm = require("node:vm");
 
 const ROOT = path.resolve(__dirname, "../..");
 
@@ -100,18 +98,13 @@ function makeDocument(elements = {}) {
   };
 }
 
+// The extension scripts only read browser globals, so install the mocks on
+// globalThis and require a fresh copy of the file each time.
 function loadScript(relativePath, globals) {
   const filename = path.join(ROOT, relativePath);
-  const source = fs.readFileSync(filename, "utf8");
-  const context = vm.createContext({
-    ...globals,
-    Promise,
-    Object,
-    JSON,
-    console,
-  });
-  vm.runInContext(source, context, { filename });
-  return context;
+  Object.assign(globalThis, globals);
+  delete require.cache[filename];
+  require(filename);
 }
 
 // The real themes.json the build produces (subset matching src/manifest.json).

@@ -1,0 +1,2 @@
+coverage==7.18.0 \
+    --hash=sha256:c81ae6c62807cca4aa5df15912f77c2c35584ed5f2b0273953f99789a98d6247
