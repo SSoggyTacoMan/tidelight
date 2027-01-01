@@ -142,12 +142,15 @@ class WriteXpiTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "nested" / "Test.xpi"
             build.write_xpi({"b.txt": b"b", "a.txt": b"a"}, out)
-            with zipfile.ZipFile(out) as archive:
-                self.assertEqual(archive.namelist(), ["a.txt", "b.txt"])
-                self.assertEqual(archive.read("a.txt"), b"a")
-            build.write_xpi({"c.txt": b"c"}, out)
+            with zipfile.ZipFile(out) as original:
+                self.assertEqual(original.namelist(), ["a.txt", "b.txt"])
+                build.write_xpi({"c.txt": b"c"}, out)
+                self.assertEqual(original.namelist(), ["a.txt", "b.txt"])
+                self.assertEqual(original.read("a.txt"), b"a")
+                self.assertEqual(original.read("b.txt"), b"b")
             with zipfile.ZipFile(out) as archive:
                 self.assertEqual(archive.namelist(), ["c.txt"])
+                self.assertEqual(archive.read("c.txt"), b"c")
             self.assertFalse(out.with_name("Test.xpi.tmp").exists())
 
 

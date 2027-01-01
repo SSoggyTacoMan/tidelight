@@ -13,11 +13,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 try:
     import numpy as np
     from PIL import Image
-    import make_art  # noqa: E402
 except ModuleNotFoundError as exc:  # The XPI build does not need the art dependencies.
     make_art = None
     ART_IMPORT_ERROR = exc
 else:
+    import make_art  # noqa: E402
     ART_IMPORT_ERROR = None
 
 SKIP_REASON = "make_art.py needs numpy and Pillow"
