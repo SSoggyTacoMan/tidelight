@@ -4,7 +4,7 @@
 
 - New popup: each look is shown as a strip of the toolbar it gives you.
 - "Auto" is now called "Match computer".
-- Sends crash reports to Sentry.
+- Sends crash reports to Sentry, if you allow it in Firefox.
 
 ## 1.13 and Tidelight Still 1.0
 

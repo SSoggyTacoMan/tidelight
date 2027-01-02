@@ -18,7 +18,7 @@ Click the button in your toolbar to change how it looks:
 
 Colours can follow your computer, or stay light or dark whatever it does. Websites keep following your computer either way.
 
-It only changes how Firefox looks and can't read the pages you visit. If the add-on itself crashes, it sends me an error report through Sentry.
+It only changes how Firefox looks and can't read the pages you visit. If you allow it, the add-on sends me an error report through Sentry when it crashes. You can change that in the add-on's settings in Firefox, under "Permissions and data".
 
 Code: https://github.com/SSoggyTacoMan/tidelight
 
