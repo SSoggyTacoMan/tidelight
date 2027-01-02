@@ -1,9 +1,15 @@
 # Changelog
 
+## Tidelight add-on 1.2 (unreleased)
+
+- New popup: each look is shown as a strip of the toolbar it gives you.
+- "Auto" is now called "Match computer".
+- Sends crash reports to Sentry.
+
 ## 1.13 and Tidelight Still 1.0
 
-- Drift updates 12 times a second instead of 24: same look, about a third of
-  the idle CPU (24/s ≈ 26% of a core, 12/s ≈ 8.5% in an empty window).
+- Drift updates 12 times a second instead of 24. In an idle, empty window that
+  took it from about 26% of a CPU core to 8.5%.
 - New Tidelight Still theme: Tidelight's light and dark looks, without the
   animation.
 

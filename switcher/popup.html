@@ -1,26 +1,23 @@
 <!DOCTYPE html>
+<html lang="en-GB">
 <meta charset="utf-8">
 <title>Tidelight</title>
 <link rel="stylesheet" href="popup.css">
 <form>
-  <header><img src="images/icon48.png" alt="" width="22" height="22"> Tidelight</header>
-
   <fieldset class="looks">
     <legend>Look</legend>
-    <label><input type="radio" name="shapes" value="soft"><span class="swatch soft"></span>Soft</label>
-    <label><input type="radio" name="shapes" value="slight"><span class="swatch slight"></span>Slight blur</label>
-    <label><input type="radio" name="shapes" value="hex"><span class="swatch hex"></span>Hexagons</label>
+    <label class="soft"><input type="radio" name="shapes" value="soft"><span>Soft</span></label>
+    <label class="slight"><input type="radio" name="shapes" value="slight"><span>Slight blur</span></label>
+    <label class="hex"><input type="radio" name="shapes" value="hex"><span>Hexagons</span></label>
   </fieldset>
 
-  <fieldset class="segments">
+  <fieldset class="colours">
     <legend>Colours</legend>
-    <label><input type="radio" name="colours" value="auto"><span>Auto</span></label>
-    <label><input type="radio" name="colours" value="light"><span>Light</span></label>
-    <label><input type="radio" name="colours" value="dark"><span>Dark</span></label>
+    <label><input type="radio" name="colours" value="auto">Match computer</label>
+    <label><input type="radio" name="colours" value="light">Light</label>
+    <label><input type="radio" name="colours" value="dark">Dark</label>
   </fieldset>
-  <p>Auto follows your computer.</p>
 </form>
-<script src="vendor/sentry.bundle.tracing.min.js"></script>
-<script src="sentry-config.js"></script>
+<script src="vendor/sentry.bundle.min.js"></script>
 <script src="sentry-init.js"></script>
 <script src="popup.js"></script>

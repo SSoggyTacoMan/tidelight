@@ -1,20 +1,9 @@
-(function initSentry() {
-  const SentryGlobal = globalThis.Sentry;
-  const config = globalThis.TIDELIGHT_SENTRY || {};
-  if (!SentryGlobal || typeof SentryGlobal.init !== 'function' || !config.dsn) return;
-
-  const integrations =
-    typeof SentryGlobal.browserTracingIntegration === 'function'
-      ? [SentryGlobal.browserTracingIntegration()]
-      : [];
-
-  SentryGlobal.init({
-    dsn: config.dsn,
-    environment: config.environment || 'production',
-    release: config.release || 'tidelight-addon@1.1',
-    tracesSampleRate:
-      typeof config.tracesSampleRate === 'number' ? config.tracesSampleRate : 0.1,
-    integrations,
-    dataCollection: { userInfo: false },
-  });
-})();
+// Crash reports only. The DSN is public: it can only send reports.
+Sentry.init({
+  dsn: "https://956b0785471e9fab5586d81bd0ab3b1f@o4512544192856064.ingest.de.sentry.io/4512621609484368",
+  environment: "production",
+  release: `tidelight-addon@${browser.runtime.getManifest().version}`,
+  // BrowserSession would ping Sentry every time the add-on loads.
+  integrations: (defaults) => defaults.filter(({ name }) => name !== "BrowserSession"),
+  dataCollection: { userInfo: false },
+});
