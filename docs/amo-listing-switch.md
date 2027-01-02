@@ -12,13 +12,13 @@ Soft, blurry blobs of colour that slowly drift across the top of Firefox and dow
 
 Click the button in your toolbar to change how it looks:
 
-- Soft is the one to start with.
+- Soft is just the blurry blobs.
 - Slight blur lets the shapes come through a bit more.
-- Hexagons shows the tiles underneath. They stay put while the colour flows through them.
+- Hexagons shows the tiles underneath. They stay put while the colour moves through them.
 
 Colours can follow your computer, or stay light or dark whatever it does. Websites keep following your computer either way.
 
-It only changes how Firefox looks. It doesn't read your pages and doesn't send anything anywhere.
+It only changes how Firefox looks and can't read the pages you visit. If you allow it, the add-on sends me an error report through Sentry when it crashes. You can change that in the add-on's settings in Firefox, under "Permissions and data".
 
 Code: https://github.com/SSoggyTacoMan/tidelight
 

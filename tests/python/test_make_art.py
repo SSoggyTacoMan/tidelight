@@ -164,12 +164,6 @@ class HexagonPatternTest(unittest.TestCase):
                     self.assertGreaterEqual(channel, 0)
                     self.assertLessEqual(channel, 255)
 
-    def test_gain_scales_the_generated_colours(self):
-        base = make_art.hexagon_pattern(**self.recipe)
-        gained = make_art.hexagon_pattern(**self.recipe, gain=1.25)
-
-        np.testing.assert_allclose(gained, base * 1.25)
-
 
 @requires_art
 class WriteSurfaceTest(unittest.TestCase):

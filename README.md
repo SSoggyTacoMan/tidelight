@@ -9,22 +9,20 @@ Soft, blurry blobs of colour that slowly drift across the top of Firefox.
 ## Get it
 
 - [Tidelight Theme](https://addons.mozilla.org/firefox/addon/tidelight-switch/)
-  adds a toolbar button to choose soft blobs, slight blur or clear hexagons,
-  and automatic, light or dark colours. The blurred looks drift sideways.
-  In the hexagon look, colour flows through stationary tiles.
+  has a toolbar button for settings. Pick soft blobs, slight blur or hexagons,
+  and light colours, dark colours or whatever your computer is using. The
+  hexagons stay put while the colour moves through them.
 - [Tidelight Classic](https://addons.mozilla.org/firefox/addon/tidelight/)
-  uses the soft look and follows your system's light or dark mode.
-  Version 1.13 lowers the drift from 24 to 12 updates per second and has
-  been submitted to Mozilla Add-ons.
+  is the soft look with nothing to set up. It follows your computer's light or
+  dark mode.
 
 ![The Tidelight popup](docs/screenshots/switch-light.png)
 
 ## Tidelight Still
 
-Soft blobs that follow your system's light or dark mode and stay still,
-avoiding redraws caused by the drift animation. Version 1.0 has been submitted
-to Mozilla Add-ons. To try it locally, build and load `dist/TidelightStill.xpi`
-using the steps below.
+Classic without the movement, so it uses no CPU while Firefox sits open. Version
+1.0 has been submitted to Mozilla Add-ons. Until it's up, build it with the steps
+below and load `dist/TidelightStill.xpi`.
 
 ## Tidelight Day and Tidelight Night
 

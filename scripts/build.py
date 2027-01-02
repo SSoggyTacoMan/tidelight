@@ -16,14 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 
-
 DAY_ID = "{ad93a24a-c26b-4605-8d04-29e6dff20763}"  # its own ID, so Firefox treats it as a second theme
 DAY_VERSION = "1.1"
 DAY_DESCRIPTION = (
     "For people who like it bright. "
     "Soft blue and peach blobs drift across your toolbar, and they stay that way even at night."
 )
-
 
 NIGHT_ID = "{5d4b8845-5d00-45b9-8fb0-e3a007fa27a8}"
 NIGHT_VERSION = "1.0"
@@ -102,7 +100,7 @@ def still_files(files: dict[str, bytes]) -> dict[str, bytes]:
 
     Drops the SVG strips and keeps only the full backdrop tile, which is the
     same picture the drifting strip starts from, repeated over the window.
-    Nothing is repainted after first paint, so Firefox idles at ~0% CPU.
+    With nothing moving, Firefox has nothing to redraw.
     """
     manifest = json.loads(files["manifest.json"])
     for key in ("theme", "dark_theme"):

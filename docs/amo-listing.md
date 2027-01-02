@@ -6,7 +6,7 @@ The simple one, nothing to set up. Soft blobs of colour drift across your toolba
 
 ## Description
 
-This is the plain theme. Install it and you're done, there is nothing to set. A Tidelight Theme with settings (how blurry, and light, dark or automatic) is on its way as a separate add-on.
+This is the plain theme. Install it and you're done. If you want to pick how blurry it is, or keep it light or dark, get Tidelight Theme: https://addons.mozilla.org/firefox/addon/tidelight-switch/
 
 Soft, blurry blobs of colour that slowly drift across the top of Firefox.
 
