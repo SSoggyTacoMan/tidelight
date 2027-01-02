@@ -6,9 +6,7 @@ Tidelight's soft blobs of colour with the drift turned off. Blue and peach by da
 
 ## Description
 
-Soft, blurry blobs of colour resting quietly across the top of Firefox and down the vertical tabs. Same artwork and same light and dark colours as Tidelight Classic, without the animation.
-
-This one holds still. Nothing is redrawn after the window is painted, so it costs nothing while Firefox sits open.
+Tidelight Classic without the animation. The blobs and colours are the same, they just don't move, so it uses no CPU while Firefox sits open.
 
 It follows your computer. In light mode the blobs are blue and peach. When your computer goes dark, they turn into sunset colours (teal, purple and pink) and Firefox goes dark with them.
 
